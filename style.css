@@ -1,0 +1,376 @@
+/* Базовые переменные (Тема 1: Dark Red Factory) */
+:root {
+    --bg-color: #0d0d0f;
+    --card-bg: #16161a;
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    --accent: #ef4444;
+    --accent-hover: #dc2626;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --glow: rgba(239, 68, 68, 0.25);
+    --radius: 16px;
+    --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Тема 2: Светлый бизнес-минимализм */
+[data-theme="light"] {
+    --bg-color: #f3f1ed;
+    --card-bg: #ffffff;
+    --text-main: #18181b;
+    --text-muted: #52525b;
+    --accent: #0f766e;
+    --accent-hover: #115e59;
+    --border-color: rgba(24, 24, 27, 0.1);
+    --glow: rgba(15, 118, 110, 0.16);
+    --radius: 14px;
+}
+
+[data-theme="light"] .tilt-card,
+[data-theme="light"] .calc-box {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+
+/* Тема 3: Кибер-неон */
+[data-theme="cyber"] {
+    --bg-color: #050814;
+    --card-bg: #0c1226;
+    --text-main: #e2e8f0;
+    --text-muted: #64748b;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --border-color: rgba(16, 185, 129, 0.25);
+    --glow: rgba(16, 185, 129, 0.3);
+    --radius: 4px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, border-radius 0.35s ease;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Шапка и переключатель тем */
+header {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    background: var(--bg-color);
+    z-index: 100;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.theme-switcher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card-bg);
+    padding: 6px;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+}
+
+.theme-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    padding-left: 10px;
+}
+
+.theme-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.theme-btn.active {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* Первый экран */
+.hero {
+    padding: 80px 0 60px;
+    text-align: center;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.hero p {
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    max-width: 650px;
+    margin: 0 auto 35px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 15px 32px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 10px 25px var(--glow);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+/* Секции */
+section {
+    padding: 60px 0;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* 3D Карточки услуг */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+    perspective: 1000px;
+}
+
+.tilt-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 30px;
+    transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+.tilt-card:hover {
+    box-shadow: 0 15px 35px var(--glow);
+    border-color: var(--accent);
+}
+
+.card-price {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin: 15px 0;
+}
+
+.card-list {
+    list-style: none;
+    margin-top: 15px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.card-list li {
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.card-list li::before {
+    content: "✓";
+    color: var(--accent);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+/* Интерактивный калькулятор */
+.calc-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 35px;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.calc-group {
+    margin-bottom: 25px;
+}
+
+.calc-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.calc-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.calc-chip {
+    padding: 10px 18px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.9rem;
+}
+
+.calc-chip.selected {
+    border-color: var(--accent);
+    background: var(--glow);
+    font-weight: 600;
+}
+
+.calc-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.total-price {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+/* Футер / Контакты */
+footer {
+    text-align: center;
+    padding: 50px 0;
+    border-top: 1px solid var(--border-color);
+    margin-top: 40px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.contact-btn {
+    padding: 12px 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    text-decoration: none;
+    border-radius: var(--radius);
+    font-weight: 600;
+}
+
+.contact-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+/* Падающий снег на фоне */
+#snow-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+/* Живой меняющийся фон с фотографиями под разные ниши */
+#ambient-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.22;
+    transition: background-image 1.2s ease-in-out, opacity 0.8s ease;
+    filter: blur(2px);
+}
+
+
+#niche-badge {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    z-index: 90;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Factory Web — Создание сайтов и одностраничников</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow-canvas"></canvas>    <div id="ambient-bg"></div>
+    <div id="niche-badge">Атмосфера: IT и Бизнес</div>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">RED <span>FACTORY</span></div>
+            <div class="theme-switcher">
+                <span class="theme-label">Тест стиля:</span>
+                <button class="theme-btn active" onclick="setTheme('dark', this)">Dark Red</button>
+                <button class="theme-btn" onclick="setTheme('light', this)">Бизнес</button>
+                <button class="theme-btn" onclick="setTheme('cyber', this)">Неон</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="badge">Попробуйте переключить стиль сайта в шапке ↑</div>
+            <h1>Сайты-визитки и лендинги, которые продают ваши услуги</h1>
+            <p>Делаю быстрые, современные и адаптивные одностраничники под ключ за 1–2 дня. Никаких переплат студиям — платите только за готовый результат.</p>
+            <a href="#calculator" class="btn-primary">Рассчитать стоимость сайта</a>
+        </section>
+
+        <section id="services">
+            <h2 class="section-title">Услуги и форматы</h2>
+            <p class="section-subtitle">Наведите курсор на карточки, чтобы протестировать 3D-анимацию</p>
+
+            <div class="cards-grid">
+                <div class="tilt-card">
+                    <h3>Правки и доработка</h3>
+                    <div class="card-price">от 700 ₽</div>
+                    <p style="color: var(--text-muted);">Быстро исправлю ошибки на вашем текущем сайте или добавлю нужный блок.</p>
+                    <ul class="card-list">
+                        <li>Замена текстов и картинок</li>
+                        <li>Адаптация под телефоны</li>
+                        <li>Добавление кнопок связи</li>
+                    </ul>
+                </div>
+
+                <div class="tilt-card">
+                    <h3>Сайт-визитка</h3>
+                    <div class="card-price">2 500 ₽</div>
+                    <p style="color: var(--text-muted);">Идеально для мастеров, репетиторов, специалистов и локальных услуг.</p>
+                    <ul class="card-list">
+                        <li>Уникальный дизайн под нишу</li>
+                        <li>Блок услуг, цен и преимуществ</li>
+                        <li>Прямые кнопки в Telegram / WhatsApp</li>
+                        <li>Помощь с запуском в интернете</li>
+                    </ul>
+                </div>
+
+                <div class="tilt-card">
+                    <h3>Продающий лендинг</h3>
+                    <div class="card-price">4 500 ₽</div>
+                    <p style="color: var(--text-muted);">Полноценный одностраничник для запуска рекламы и приема заявок.</p>
+                    <ul class="card-list">
+                        <li>Интерактивные блоки и анимации</li>
+                        <li>Форма заявки с отправкой в Telegram</li>
+                        <li>Калькулятор или квиз для клиентов</li>
+                        <li>Высокая скорость загрузки</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="calculator">
+            <h2 class="section-title">Интерактивный калькулятор</h2>
+            <p class="section-subtitle">Пример функционала, который я могу встроить в ваш будущий сайт</p>
+
+            <div class="calc-box">
+                <div class="calc-group">
+                    <label>1. Выберите тип сайта:</label>
+                    <div class="calc-options" id="site-type">
+                        <div class="calc-chip selected" data-price="2500">Сайт-визитка (2 500 ₽)</div>
+                        <div class="calc-chip" data-price="4500">Лендинг под ключ (4 500 ₽)</div>
+                        <div class="calc-chip" data-price="1000">Мелкие правки (1 000 ₽)</div>
+                    </div>
+                </div>
+
+                <div class="calc-group">
+                    <label>2. Дополнительные визуальные фишки (можно выбрать несколько):</label>
+                    <div class="calc-options" id="addons">
+                        <div class="calc-chip" data-price="500">+ Переключатель тем (+500 ₽)</div>
+                        <div class="calc-chip" data-price="700">+ Форма заявок в Telegram (+700 ₽)</div>
+                        <div class="calc-chip" data-price="600">+ Интерактивный калькулятор (+600 ₽)</div>
+                        <div class="calc-chip" data-price="1000">+ Срочно за 24 часа (+1 000 ₽)</div>
+                    </div>
+                </div>
+
+                <div class="calc-result">
+                    <div>
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Примерная стоимость:</span>
+                        <div class="total-price" id="total-display">2 500 ₽</div>
+                    </div>
+                    <a href="#contacts" class="btn-primary">Заказать этот вариант</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacts">
+        <div class="container">
+            <h2>Готовы обсудить ваш проект?</h2>
+            <p style="color: var(--text-muted); margin-top: 10px;">Напишите мне в мессенджер — отвечу в течение 15 минут и предложу варианты структуры.</p>
+            <div class="contact-links">
+                <a href="https://t.me" target="_blank" class="contact-btn">Написать в Telegram</a>
+                <a href="#services" class="contact-btn">Посмотреть тарифы</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<!-- Кнопка скачивания чата -->
+<div style="margin-top: 25px;">
+  <a href="chat.rar" download="Чат_с_братом.zip" style="
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: #10b981;
+    color: #ffffff;
+    font-family: sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    transition: background-color 0.2s;
+  " onmouseover="this.style.backgroundColor='#059669'" onmouseout="this.style.backgroundColor='#10b981'">
+    📥 Скачать чат с братом
+  </a>
+</div>
